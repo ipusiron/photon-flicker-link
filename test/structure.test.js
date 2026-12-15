@@ -86,3 +86,9 @@ test('F: text >=4.5 and boundaries/focus >=3 in light and dark', () => {
     assert.ok((Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05) >= 4.5);
   }
 });
+
+test('Help focuses the heading, scrolls to the top and restores the trigger', () => {
+  assert.match(html, /<h2 id="help-title" tabindex="-1" autofocus/);
+  assert.match(read('app.js'), /dialog\.showModal\(\);\s*dialog\.scrollTop = 0;/);
+  assert.match(read('app.js'), /'close', \(\) => \$\('help'\)\.focus\(\)/);
+});

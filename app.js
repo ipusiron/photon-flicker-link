@@ -595,10 +595,17 @@
     theme = theme === 'dark' ? 'light' : 'dark'; save('theme', theme); render(); drawGraph(); drawPreview();
   });
   $('language').addEventListener('click', () => {
+    // A deliberate language switch must also update the paced status labels now.
+    resetLivePacing();
     language = language === 'ja' ? 'en' : 'ja'; save('language', language); renderCameraOptions(); render(); drawPreview();
   });
-  $('help').addEventListener('click', () => $('help-dialog').showModal());
+  $('help').addEventListener('click', () => {
+    const dialog = $('help-dialog');
+    dialog.showModal();
+    dialog.scrollTop = 0;
+  });
   $('help-close').addEventListener('click', () => $('help-dialog').close());
+  $('help-dialog').addEventListener('close', () => $('help').focus());
   $('warning-cancel').addEventListener('click', () => $('warning-dialog').close());
   $('warning-accept').addEventListener('click', () => { $('warning-dialog').close(); begin('send', settings()); });
   ['x', 'y', 'w', 'h'].forEach(key => $('roi-' + key).addEventListener('input', updateRegion));

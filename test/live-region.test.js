@@ -114,3 +114,17 @@ test('live regions: render routes every live region through the helpers', () => 
   // The per-frame receive path still repaints the canvas but only rewrites live regions through the helpers.
   assert.match(app, /paintText\(\$\('live'\), live\)/);
 });
+
+test('Changing language drops queued announcements and immediately refreshes live text', () => {
+  const { announce, resetLivePacing, clock } = helpers();
+  const status = element();
+  announce(status, '準備中', false);
+  clock.advance(10);
+  announce(status, 'テスト中', false);
+  assert.equal(clock.pending(), 1);
+  assert.match(app, /\$\('language'\)\.addEventListener\('click', [^}]*resetLivePacing\(\);[^}]*render\(\);/);
+  resetLivePacing();
+  assert.equal(announce(status, 'Testing', false), true);
+  clock.advance(2000);
+  assert.equal(status.textContent, 'Testing');
+});
